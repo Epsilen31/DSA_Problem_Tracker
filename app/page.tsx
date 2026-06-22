@@ -8,7 +8,6 @@ import ProblemTable from "@/components/ProblemTable";
 import StatsCards from "@/components/StatsCards";
 import { useProblems } from "@/hooks/useProblems";
 import { getTodayISO, isRevisionDue } from "@/lib/date";
-import { getSampleProblems } from "@/lib/sampleData";
 import { PATTERNS, Problem } from "@/lib/types";
 import { useEffect, useMemo, useState } from "react";
 
@@ -21,7 +20,6 @@ export default function Dashboard() {
     deleteProblem,
     updateChecklists,
     updateNotes,
-    loadSampleData,
   } = useProblems();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -164,12 +162,6 @@ export default function Dashboard() {
     });
   };
 
-  const handleLoadSample = () => {
-    if (confirm("Load sample data? This will replace existing data.")) {
-      loadSampleData(getSampleProblems());
-    }
-  };
-
   if (!isLoaded) {
     return (
       <div className="page">
@@ -194,17 +186,6 @@ export default function Dashboard() {
               <p className="page-subtitle">Track and manage your DSA problem-solving progress</p>
             </div>
             <div className="page-actions">
-              {problems.length === 0 && (
-                <button
-                  onClick={handleLoadSample}
-                  className="btn-secondary"
-                >
-                  <svg className="button-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                  </svg>
-                  Load Sample Data
-                </button>
-              )}
               <button
                 onClick={handleAddClick}
                 className="btn-primary"
